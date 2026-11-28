@@ -1,0 +1,38 @@
+>>> Example 1 <<<
+
+Input: nums = [2,7,11,15], target = 9
+Output: [0,1]
+Explanation:
+The sum of nums[0] and nums[1] is 2 + 7 = 9, which equals the target. Therefore, the indices [0,1] are returned.
+
+>>> Example 2 <<<
+
+Input: nums = [3,2,4], target = 6
+Output: [1,2]
+Explanation:
+The sum of nums[1] and nums[2] is 2 + 4 = 6, which equals the target. Therefore, the indices [1,2] are returned.
+
+>>> Example 3 <<<
+
+Input: nums = [3,3], target = 6
+Output: [0,1]
+Explanation:
+The sum of nums[0] and nums[1] is 3 + 3 = 6, which equals the target. Therefore, the indices [0,1] are returned.
+
+Intuition:
+- to check if an array contains the integer in its output (i.e. it is one of the two integers in the sum that results in the target),
+we add the integer to every other integer in the array. 
+- We can simplify this process, as if we use for loops going from one end to the other, we don't need to check if the values already
+checked add to integer at the current main pointer, as this is already done beforehand, so we can cut this process down
+
+Approach:
+- A for loop is created that checks a value against all possible unchecked combinations for that value, determining if a sum containing
+that value results in the target.
+- So we create a for loop with a nested for loop, with the nested for loop starting its index at the parent's for loop index + 1.
+
+Time complexity:
+- Because we conduct n checks, and then n - 1 checks, and then n - 2 checks, and so on, our time complexity has an upper bound equal 
+to the summation of ( n + n - 1 + n - 2 + n - 3 ... ) which is equivalent of O(n^2).
+
+Auxiliary space complexity:
+- Space created during the function is constant regardless of the input, as malloc has a size of (sizeof(int) * 2)) or 0.
